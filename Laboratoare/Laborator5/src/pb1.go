@@ -1,9 +1,12 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"math"
-	"math/rand/v2"
+	"os"
+	"strconv"
+	"strings"
 	"sync"
 )
 
@@ -73,18 +76,33 @@ func distance(robot1 *Robot, robot2 *Robot, raza float64) bool {
 var my_topology [][]int
 var robots []Robot
 
-const n = 10
+// const n = 10
 const r = 50
+
+var n int
 
 func main() {
 	var wg sync.WaitGroup
+
+	file, _ := os.Open("input.in")
+	defer file.Close()
+	scanner := bufio.NewScanner(file)
+
+	scanner.Scan()
+	data := scanner.Text()
+	n, _ = strconv.Atoi(data)
 
 	robots = make([]Robot, n)
 	my_topology = make([][]int, n)
 
 	for i := 0; i < n; i++ {
 		my_topology[i] = make([]int, n)
-		robots[i] = Robot{pos: Point{dx: rand.Float64() * 100.0, dy: rand.Float64() * 100.0}, id: i, ch: make(chan Point, n)}
+		scanner.Scan()
+		data := scanner.Text()
+		coords := strings.Split(data, " ")
+		dx, _ := strconv.Atoi(coords[0])
+		dy, _ := strconv.Atoi(coords[0])
+		robots[i] = Robot{pos: Point{dx: float64(dx), dy: float64(dy)}, id: i, ch: make(chan Point, n)}
 	}
 
 	iterations := 50
