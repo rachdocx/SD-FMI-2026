@@ -87,7 +87,7 @@ func main() {
 	n22.neighbours = append(n22.neighbours, n19, n2)
 	n19.neighbours = append(n19.neighbours, n9, n4)
 
-	iteration := 500
+	iteration := 3
 	n := len(my_topology)
 
 	var wg sync.WaitGroup
@@ -106,7 +106,7 @@ func main() {
 		}
 
 		wg.Wait()
-
+		
 		iteration -= 1
 	}
 

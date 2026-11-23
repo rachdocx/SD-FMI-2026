@@ -66,7 +66,8 @@ func main() {
 	n8.in_no = 2
 	n22.in_no = 2
 	n19.in_no = 1
-
+// pe inel faci send recv pana un nod primeste iar valoarea lui
+// pe un graf tare conex faci send recv de diametrul grafului ori
 	my_topology := []*Node1{n9, n2, n6, n14, n4, n3, n17, n8, n22, n19}
 
 	n9.ch = make(chan int, n9.in_no)
