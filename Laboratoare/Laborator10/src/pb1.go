@@ -22,6 +22,7 @@ func push(node *Node, _wg *sync.WaitGroup) {
 		//generam un vecin random in starea S
 		next_i := rand.IntN(len(nodes))
 
+		//verificam daca e S ca sa ii dam push (intial voiam ca cel generat sa fie S neaparat dar aparent se pot trimite si la I)
 		if nodes[next_i].state == "S" {
 
 			//ii trimitem ca acum e infectat
@@ -35,10 +36,12 @@ func push(node *Node, _wg *sync.WaitGroup) {
 func recv(node *Node, wg *sync.WaitGroup) {
 	state := "S"
 
+	//verificam daca s a trimis ceva
 	if len(node.ch) > 0 {
 		state = <-node.ch
 	}
 
+	//schimbam starea
 	if state == "I" {
 		node.state = "I"
 		infected++
